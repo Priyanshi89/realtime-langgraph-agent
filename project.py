@@ -6,6 +6,8 @@ from langchain_community.tools import DuckDuckGoSearchRun
 #from langchain.tools.python.tool import PythonREPLTool
 from langchain_experimental.tools import PythonREPLTool
 from langchain_ollama import ChatOllama
+from langchain_core.messages import HumanMessage
+
 
 
 
@@ -107,3 +109,9 @@ while True:
 
     print("\nAgent:", result["messages"][-1].content)
     print("-" * 60)
+
+def run_agent(user_input: str):
+    result = app.invoke({
+        "messages": [HumanMessage(content=user_input)]
+    })
+    return result["messages"][-1].content
